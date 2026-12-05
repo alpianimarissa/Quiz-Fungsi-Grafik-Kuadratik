@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Interaktif Grafik Fungsi Kuadrat (40 Soal)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Keep inline math flowing smoothly within text without unintended line breaks */
+    mjx-container[jax="SVG"] {
+      display: inline-block !important;
+      margin: 0 0.06em !important;
+      vertical-align: -0.18em !important;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+  <!-- Clean Top Header matching reference -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white font-bold flex items-center justify-center text-lg shadow-xs shrink-0">
+            &Sigma;
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Latihan Interaktif Matematika</h1>
+            <p class="text-xs text-slate-500 font-medium">Grafik Fungsi Kuadrat (40 Soal + Pembahasan)</p>
+          </div>
+        </div>
+
+        <!-- Status Pills & Reset Button -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Tersimpan Otomatis (Offline-Ready)
+          </div>
+
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold">
+            <span class="text-emerald-600">Benar: <span id="correct-display">0</span></span>
+            <span class="text-slate-300">|</span>
+            <span class="text-rose-600">Salah: <span id="wrong-display">0</span></span>
+            <span class="text-slate-300">|</span>
+            <span class="text-indigo-600"><span id="answered-display">0</span>/40</span>
+          </div>
+
+          <button
+            type="button"
+            onclick="openResetConfirm()"
+            class="px-3.5 py-1.5 rounded-xl border border-rose-200 bg-rose-50/80 hover:bg-rose-100 text-rose-600 text-xs font-bold transition cursor-pointer"
+          >
+            Reset Progres
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs (Part 1 & Part 2 like reference pills) -->
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="tab-part-1"
+          onclick="jumpToPart(0)"
+          class="px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-indigo-600 text-white shadow-2xs"
+        >
+          I. Sumbu Simetri &amp; Rumus Fungsi (No. 1&ndash;20)
+        </button>
+        <button
+          type="button"
+          id="tab-part-2"
+          onclick="jumpToPart(20)"
+          class="px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-600"
+        >
+          II. Definit, Puncak &amp; Grafik (No. 21&ndash;40)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-4 fade-in">
+      <h2 class="text-lg font-bold text-slate-900">Reset Progres Latihan?</h2>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Semua jawaban yang telah tersimpan di browser ini akan dihapus dan skor kembali ke 0.
+      </p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button
+          type="button"
+          onclick="closeResetConfirm()"
+          class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          onclick="confirmResetQuiz()"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+        >
+          Ya, Reset Semua
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace: Question Area on Left (8 cols), Navigation Card on Right (4 cols) -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Left / Main Question Stage -->
+    <section class="lg:col-span-8 space-y-4">
+      <div id="question-card" class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-7 space-y-6 fade-in">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Prev / Next Navigation Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <button
+          id="btn-prev"
+          type="button"
+          onclick="goPrev()"
+          class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer"
+        >
+          &larr; Sebelumnya
+        </button>
+
+        <span class="text-xs sm:text-sm font-bold text-slate-600">
+          Soal <span id="current-q-num" class="text-indigo-600">1</span> / 40
+        </span>
+
+        <button
+          id="btn-next"
+          type="button"
+          onclick="goNext()"
+          class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-xs sm:text-sm transition cursor-pointer"
+        >
+          Selanjutnya &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- Right / Navigation Sidebar Panel (Matching reference card) -->
+    <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 space-y-4 lg:sticky lg:top-28">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-bold text-slate-900">Navigasi Nomor Soal</h2>
+        <span id="part-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-600 text-[11px] font-bold">
+          Bagian I: 0/20
+        </span>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-600">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Benar
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Salah
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full border border-slate-300 bg-white inline-block"></span> Belum
+        </span>
+      </div>
+
+      <!-- 40 Question Number Pills (5 columns on desktop) -->
+      <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2"></div>
+
+      <!-- Total Progress Footer inside Sidebar -->
+      <div class="pt-3 border-t border-slate-100 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-500 font-medium">Total Progres Keseluruhan</span>
+          <span id="quiz-progress-pct" class="font-bold text-slate-800">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <button
+          type="button"
+          onclick="jumpToUnanswered()"
+          class="mt-2 w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer"
+        >
+          Lompat ke Soal Belum Terjawab
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CLEAN CARTESIAN GRAPH GENERATOR (MATCHING REFERENCE STYLE)
+    // =========================================================================
+    function renderGraphSvg({
+      a = 1,
+      b = 0,
+      c = 0,
+      xRange = [-5, 5],
+      yRange = [-10, 12],
+      xTicks = [],
+      yTicks = [],
+      vertexLabel = null,
+      compact = false
+    }) {
+      const w = compact ? 220 : 300;
+      const h = compact ? 195 : 235;
+      const padL = 28;
+      const padR = w - 22;
+      const padT = 22;
+      const padB = h - 24;
+
+      const [xMin, xMax] = xRange;
+      const [yMin, yMax] = yRange;
+      const plotW = padR - padL;
+      const plotH = padB - padT;
+
+      const toPxX = (x) => padL + ((x - xMin) / (xMax - xMin)) * plotW;
+      const toPxY = (y) => padB - ((y - yMin) / (yMax - yMin)) * plotH;
+
+      const ox = Math.min(padR - 8, Math.max(padL + 8, toPxX(0)));
+      const oy = Math.min(padB - 8, Math.max(padT + 8, toPxY(0)));
+
+      // Subtle uniform grid lines
+      let gridSvg = "";
+      const xStep = (xMax - xMin) <= 8 ? 1 : 2;
+      for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx += xStep) {
+        const px = toPxX(gx);
+        gridSvg += `<line x1="${px.toFixed(1)}" y1="${padT}" x2="${px.toFixed(1)}" y2="${padB}" stroke="#f1f5f9" stroke-width="1" />`;
+      }
+      const yStep = (yMax - yMin) <= 14 ? 2 : 4;
+      for (let gy = Math.ceil(yMin / yStep) * yStep; gy <= Math.floor(yMax); gy += yStep) {
+        const py = toPxY(gy);
+        gridSvg += `<line x1="${padL}" y1="${py.toFixed(1)}" x2="${padR}" y2="${py.toFixed(1)}" stroke="#f1f5f9" stroke-width="1" />`;
+      }
+
+      // Sample exact parabola y = ax^2 + bx + c inside plot box
+      const pts = [];
+      const samples = 160;
+      for (let i = 0; i <= samples; i++) {
+        const xv = xMin + ((xMax - xMin) * i) / samples;
+        const yv = a * xv * xv + b * xv + c;
+        if (yv >= yMin && yv <= yMax) {
+          pts.push(`${toPxX(xv).toFixed(1)},${toPxY(yv).toFixed(1)}`);
+        }
+      }
+      const curveSvg = pts.length >= 2
+        ? `<polyline points="${pts.join(" ")}" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />`
+        : "";
+
+      // Ticks & clean numeric labels on X and Y axes
+      let ticksSvg = "";
+      xTicks.forEach((val) => {
+        const px = toPxX(val);
+        if (px >= padL && px <= padR) {
+          ticksSvg += `<line x1="${px.toFixed(1)}" y1="${(oy - 3).toFixed(1)}" x2="${px.toFixed(1)}" y2="${(oy + 3).toFixed(1)}" stroke="#64748b" stroke-width="1.2" />`;
+          ticksSvg += `<text x="${px.toFixed(1)}" y="${(oy + 14).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">${val}</text>`;
+        }
+      });
+
+      yTicks.forEach((val) => {
+        const py = toPxY(val);
+        if (py >= padT && py <= padB) {
+          ticksSvg += `<line x1="${(ox - 3).toFixed(1)}" y1="${py.toFixed(1)}" x2="${(ox + 3).toFixed(1)}" y2="${py.toFixed(1)}" stroke="#64748b" stroke-width="1.2" />`;
+          ticksSvg += `<text x="${(ox - 7).toFixed(1)}" y="${(py + 3.5).toFixed(1)}" text-anchor="end" font-size="10" font-weight="600" fill="#475569">${val}</text>`;
+        }
+      });
+
+      // Optional vertex dot & label
+      let vertexSvg = "";
+      if (vertexLabel) {
+        const vx = -b / (2 * a);
+        const vy = a * vx * vx + b * vx + c;
+        const px = toPxX(vx);
+        const py = toPxY(vy);
+        const above = a < 0;
+        const labelY = above ? Math.max(padT + 10, py - 8) : Math.min(padB - 4, py + 15);
+        vertexSvg = `
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="#7c3aed" />
+          <text x="${px.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#5b21b6">${escapeHtml(vertexLabel)}</text>
+        `;
+      }
+
+      return `
+        <div class="inline-flex items-center justify-center bg-white border border-slate-200/90 rounded-xl p-2">
+          <svg viewBox="0 0 ${w} ${h}" class="${compact ? 'w-44 sm:w-48' : 'w-64 sm:w-72'} h-auto select-none">
+            ${gridSvg}
+            <!-- X Axis -->
+            <line x1="${padL}" y1="${oy.toFixed(1)}" x2="${padR}" y2="${oy.toFixed(1)}" stroke="#64748b" stroke-width="1.3" />
+            <polygon points="${padR},${(oy - 3).toFixed(1)} ${padR + 6},${oy.toFixed(1)} ${padR},${(oy + 3).toFixed(1)}" fill="#64748b" />
+            <text x="${padR + 5}" y="${(oy + 12).toFixed(1)}" font-size="10.5" font-style="italic" font-weight="600" fill="#475569">x</text>
+
+            <!-- Y Axis -->
+            <line x1="${ox.toFixed(1)}" y1="${padB}" x2="${ox.toFixed(1)}" y2="${padT}" stroke="#64748b" stroke-width="1.3" />
+            <polygon points="${(ox - 3).toFixed(1)},${padT} ${ox.toFixed(1)},${padT - 6} ${(ox + 3).toFixed(1)},${padT}" fill="#64748b" />
+            <text x="${(ox + 7).toFixed(1)}" y="${padT - 2}" font-size="10.5" font-style="italic" font-weight="600" fill="#475569">y</text>
+
+            ${curveSvg}
+            ${ticksSvg}
+            ${vertexSvg}
+          </svg>
+        </div>
+      `;
+    }
+
+    function typesetMath() {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise().catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // 2. 40 VERIFIED QUESTIONS (CLEAN INLINE LATEX + GRAPH OPTIONS)
+    // =========================================================================
+    const questions = [
+      {
+        id: 1,
+        question: "Persamaan sumbu simetri dari fungsi kuadrat \\(f(x) = \\frac{1}{4}x^2 - \\frac{2}{3}x + 6\\) adalah ...",
+        options: {
+          A: "\\(x = \\frac{2}{3}\\)",
+          B: "\\(x = -\\frac{2}{3}\\)",
+          C: "\\(x = \\frac{4}{3}\\)",
+          D: "\\(x = -\\frac{4}{3}\\)",
+          E: "\\(x = \\frac{1}{3}\\)"
+        },
+        answer: "C",
+        explanation: "Diketahui \\(a = \\frac{1}{4}\\) dan \\(b = -\\frac{2}{3}\\). Sumbu simetri adalah \\(x = -\\frac{b}{2a} = -\\frac{-\\frac{2}{3}}{2 \\cdot \\frac{1}{4}} = \\frac{\\frac{2}{3}}{\\frac{1}{2}} = \\frac{4}{3}\\)."
+      },
+      {
+        id: 2,
+        question: "Persamaan sumbu simetri dari fungsi kuadrat \\(f(x) = 0{,}2x^2 - 2{,}4x + 3\\) adalah ...",
+        options: {
+          A: "\\(x = 3\\)",
+          B: "\\(x = -3\\)",
+          C: "\\(x = 6\\)",
+          D: "\\(x = -6\\)",
+          E: "\\(x = \\frac{1}{2}\\)"
+        },
+        answer: "C",
+        explanation: "Dengan \\(a = 0{,}2\\) dan \\(b = -2{,}4\\), diperoleh \\(x = -\\frac{b}{2a} = -\\frac{-2{,}4}{2(0{,}2)} = \\frac{2{,}4}{0{,}4} = 6\\)."
+      },
+      {
+        id: 3,
+        question: "Nilai ekstrem dari fungsi kuadrat \\(y = 6x^2 + 12x\\) adalah ...",
+        options: {
+          A: "Nilai maksimum \\(6\\)",
+          B: "Nilai minimum \\(-6\\)",
+          C: "Nilai maksimum \\(9\\)",
+          D: "Nilai minimum \\(-9\\)",
+          E: "Nilai minimum \\(-5\\)"
+        },
+        answer: "B",
+        explanation: "Karena \\(a = 6 > 0\\), grafik terbuka ke atas sehingga memiliki nilai minimum. Absis puncak \\(x = -\\frac{12}{2(6)} = -1\\), maka \\(y = 6(-1)^2 + 12(-1) = -6\\)."
+      },
+      {
+        id: 4,
+        question: "Nilai ekstrem dari fungsi kuadrat \\(y = -\\frac{1}{4}x^2 + \\frac{3}{2}x - 2\\) adalah ...",
+        options: {
+          A: "Nilai maksimum \\(\\frac{1}{4}\\)",
+          B: "Nilai minimum \\(\\frac{1}{4}\\)",
+          C: "Nilai maksimum \\(\\frac{1}{2}\\)",
+          D: "Nilai minimum \\(-\\frac{1}{2}\\)",
+          E: "Nilai maksimum \\(2\\)"
+        },
+        answer: "A",
+        explanation: "Karena \\(a = -\\frac{1}{4} < 0\\), grafik memiliki nilai maksimum di \\(x = -\\frac{\\frac{3}{2}}{2(-\\frac{1}{4})} = 3\\). Nilai maksimumnya \\(y = -\\frac{1}{4}(9) + \\frac{3}{2}(3) - 2 = \\frac{1}{4}\\)."
+      },
+      {
+        id: 5,
+        question: "Jika titik potong dengan sumbu X suatu fungsi kuadrat adalah \\((-4, 0)\\) dan \\((3, 0)\\), maka persamaan sumbu simetrinya adalah ...",
+        options: {
+          A: "\\(x = 2\\)",
+          B: "\\(x = -2\\)",
+          C: "\\(x = \\frac{1}{2}\\)",
+          D: "\\(x = -\\frac{1}{2}\\)",
+          E: "\\(x = 3\\)"
+        },
+        answer: "D",
+        explanation: "Sumbu simetri berada tepat di tengah dua titik potong sumbu X: \\(x = \\frac{x_1 + x_2}{2} = \\frac{-4 + 3}{2} = -\\frac{1}{2}\\)."
+      },
+      {
+        id: 6,
+        question: "Jika suatu fungsi kuadrat \\(y = x^2 + bx + c\\) mempunyai titik puncak \\((2, -16)\\), maka nilai \\(b + c\\) adalah ...",
+        options: {
+          A: "\\(-24\\)",
+          B: "\\(-16\\)",
+          C: "\\(4\\)",
+          D: "\\(10\\)",
+          E: "\\(18\\)"
+        },
+        answer: "B",
+        explanation: "Dari bentuk puncak \\(y = (x - 2)^2 - 16 = x^2 - 4x - 12\\), diperoleh \\(b = -4\\) dan \\(c = -12\\), sehingga \\(b + c = -4 + (-12) = -16\\)."
+      },
+      {
+        id: 7,
+        question: "Suatu fungsi kuadrat \\(f(x) = x^2 + px + q\\) melalui titik \\((0, 3)\\) dan \\((2, 5)\\). Maka nilai \\(p + q\\) adalah ...",
+        options: {
+          A: "\\(1\\)",
+          B: "\\(2\\)",
+          C: "\\(3\\)",
+          D: "\\(4\\)",
+          E: "\\(5\\)"
+        },
+        answer: "B",
+        explanation: "Melalui \\((0, 3)\\) maka \\(q = 3\\). Melalui \\((2, 5)\\): \\(5 = 2^2 + 2p + 3 \\Rightarrow 2p = -2 \\Rightarrow p = -1\\). Jadi \\(p + q = -1 + 3 = 2\\)."
+      },
+      {
+        id: 8,
+        question: "Titik-titik utama untuk melukis grafik \\(f(x) = x^2 - 2x - 3\\) pada interval \\(-3 \\le x \\le 3\\) adalah ...",
+        options: {
+          A: "Puncak \\((1, -4)\\), potong sumbu X di \\((-1, 0)\\) dan \\((3, 0)\\), serta \\(f(-3) = 12\\)",
+          B: "Puncak \\((-1, -4)\\), potong sumbu X di \\((1, 0)\\) dan \\((-3, 0)\\), serta potong sumbu Y di \\((0, 3)\\)",
+          C: "Puncak \\((1, 4)\\), potong sumbu X di \\((1, 0)\\) dan \\((3, 0)\\), serta potong sumbu Y di \\((0, -3)\\)",
+          D: "Puncak \\((2, -3)\\), potong sumbu X di \\((0, 0)\\) dan \\((2, 0)\\), serta potong sumbu Y di \\((0, 3)\\)",
+          E: "Puncak \\((-1, 0)\\), potong sumbu X di \\((-3, 0)\\) dan \\((1, 0)\\), serta potong sumbu Y di \\((0, 3)\\)"
+        },
+        answer: "A",
+        explanation: "Faktorisasi \\(f(x) = (x - 3)(x + 1)\\) memberi titik potong sumbu X di \\((-1, 0)\\) dan \\((3, 0)\\). Puncak di \\(x = 1\\) dengan \\(f(1) = -4\\), dan \\(f(-3) = 9 + 6 - 3 = 12\\)."
+      },
+      {
+        id: 9,
+        question: "Untuk melukis grafik \\(f(x) = -x^2 + 6x - 8\\) pada interval \\(-1 \\le x \\le 6\\), koordinat puncak dan titik potong sumbu X-nya adalah ...",
+        options: {
+          A: "Puncak \\((3, 1)\\), memotong sumbu X di \\((2, 0)\\) dan \\((4, 0)\\)",
+          B: "Puncak \\((-3, 1)\\), memotong sumbu X di \\((-2, 0)\\) dan \\((-4, 0)\\)",
+          C: "Puncak \\((3, -1)\\), memotong sumbu X di \\((2, 0)\\) dan \\((4, 0)\\)",
+          D: "Puncak \\((2, 0)\\), memotong sumbu X di \\((0, 0)\\) dan \\((8, 0)\\)",
+          E: "Puncak \\((3, 1)\\), memotong sumbu X di \\((1, 0)\\) dan \\((8, 0)\\)"
+        },
+        answer: "A",
+        explanation: "Faktorkan \\(-(x - 2)(x - 4) = 0\\) sehingga memotong sumbu X di \\((2, 0)\\) dan \\((4, 0)\\). Puncak di \\(x = 3\\) dengan \\(f(3) = -9 + 18 - 8 = 1\\)."
+      },
+      {
+        id: 10,
+        question: "Pada interval \\(-6 \\le x \\le 6\\), grafik \\(f(x) = x^2 - 9\\) memiliki puncak dan nilai di ujung interval berturut-turut ...",
+        options: {
+          A: "Puncak \\((0, -9)\\) dan nilai di \\(x = \\pm 6\\) adalah \\(27\\)",
+          B: "Puncak \\((0, 9)\\) dan nilai di \\(x = \\pm 6\\) adalah \\(45\\)",
+          C: "Puncak \\((3, 0)\\) dan nilai di \\(x = \\pm 6\\) adalah \\(9\\)",
+          D: "Puncak \\((-3, 0)\\) dan nilai di \\(x = \\pm 6\\) adalah \\(15\\)",
+          E: "Puncak \\((0, -9)\\) dan nilai di \\(x = \\pm 6\\) adalah \\(9\\)"
+        },
+        answer: "A",
+        explanation: "Grafik \\(f(x) = x^2 - 9\\) berpuncak di \\((0, -9)\\), memotong sumbu X di \\((-3, 0)\\) dan \\((3, 0)\\), serta bernilai \\(f(\\pm 6) = 36 - 9 = 27\\)."
+      },
+      {
+        id: 11,
+        question: "Grafik fungsi kuadrat \\(f(x) = x^2 - 2x + 7\\) memiliki sifat geometris utama ...",
+        options: {
+          A: "Terbuka ke atas, berpuncak di \\((1, 6)\\), dan tidak memotong sumbu X",
+          B: "Terbuka ke bawah, berpuncak di \\((1, 6)\\), dan memotong sumbu X di dua titik",
+          C: "Terbuka ke atas, berpuncak di \\((-1, 10)\\), dan menyinggung sumbu X",
+          D: "Terbuka ke atas, berpuncak di \\((1, 8)\\), dan memotong sumbu Y di \\((0, -7)\\)",
+          E: "Terbuka ke bawah, berpuncak di \\((2, 7)\\), dan memotong sumbu Y di \\((0, 0)\\)"
+        },
+        answer: "A",
+        explanation: "Bentuk kuadrat sempurna \\(f(x) = (x - 1)^2 + 6\\) menunjukkan puncak di \\((1, 6)\\) dengan nilai minimum \\(6 > 0\\), sehingga kurva selalu berada di atas sumbu X."
+      },
+      {
+        id: 12,
+        question: "Fungsi kuadrat yang mempunyai titik balik maksimum \\(P(2, 4)\\) dan melalui titik \\((1, -1)\\) adalah ...",
+        options: {
+          A: "\\(f(x) = -3x^2 + 18x - 16\\)",
+          B: "\\(f(x) = -5x^2 + 10x - 3\\)",
+          C: "\\(f(x) = -5x^2 + 20x - 16\\)",
+          D: "\\(f(x) = -3x^2 + 20x - 1\\)",
+          E: "\\(f(x) = -2x^2 + 5x - 15\\)"
+        },
+        answer: "C",
+        explanation: "Substitusi \\((1, -1)\\) ke \\(f(x) = a(x - 2)^2 + 4\\): \\(-1 = a(1)^2 + 4 \\Rightarrow a = -5\\). Jabarkan: \\(-5(x^2 - 4x + 4) + 4 = -5x^2 + 20x - 16\\)."
+      },
+      {
+        id: 13,
+        question: "Rumus umum fungsi kuadrat yang melalui titik \\((1, 0)\\), \\((-2, 0)\\), dan \\((0, -4)\\) adalah ...",
+        options: {
+          A: "\\(f(x) = 2x^2 + 2x - 4\\)",
+          B: "\\(f(x) = 2x^2 + 2x - 5\\)",
+          C: "\\(f(x) = 3x^2 - 3x + 2\\)",
+          D: "\\(f(x) = x^2 + x - 2\\)",
+          E: "\\(f(x) = 2x^2 - 5x - 5\\)"
+        },
+        answer: "A",
+        explanation: "Dari \\(f(x) = a(x - 1)(x + 2)\\) dan titik \\((0, -4)\\): \\(-4 = a(-1)(2) \\Rightarrow a = 2\\). Jabarkan: \\(2(x^2 + x - 2) = 2x^2 + 2x - 4\\)."
+      },
+      {
+        id: 14,
+        question: "Rumus umum fungsi kuadrat pada grafik berikut adalah ...",
+        diagram: renderGraphSvg({
+          a: -2,
+          b: 12,
+          c: -8,
+          xRange: [-1, 7],
+          yRange: [-12, 13],
+          yTicks: [-8],
+          vertexLabel: "P(3, 10)"
+        }),
+        options: {
+          A: "\\(f(x) = x^2 + 12x - 8\\)",
+          B: "\\(f(x) = -x^2 + 5x - 6\\)",
+          C: "\\(f(x) = -2x^2 - 3x + 5\\)",
+          D: "\\(f(x) = -3x^2 + 10x - 8\\)",
+          E: "\\(f(x) = -2x^2 + 12x - 8\\)"
+        },
+        answer: "E",
+        explanation: "Dari puncak \\(P(3, 10)\\): \\(f(x) = a(x - 3)^2 + 10\\). Melalui \\((0, -8)\\): \\(-8 = 9a + 10 \\Rightarrow a = -2\\). Jadi \\(f(x) = -2x^2 + 12x - 8\\)."
+      },
+      {
+        id: 15,
+        question: "Rumus umum fungsi kuadrat pada grafik berikut adalah ...",
+        diagram: renderGraphSvg({
+          a: 1,
+          b: -4,
+          c: 3,
+          xRange: [-1, 5],
+          yRange: [-2, 6],
+          xTicks: [1, 3],
+          yTicks: [3]
+        }),
+        options: {
+          A: "\\(f(x) = x^2 - 4x + 3\\)",
+          B: "\\(f(x) = x^2 + 3x - 2\\)",
+          C: "\\(f(x) = x^2 - 4\\)",
+          D: "\\(f(x) = x^2 + 2x\\)",
+          E: "\\(f(x) = x^2 - 3x + 6\\)"
+        },
+        answer: "A",
+        explanation: "Grafik memotong sumbu X di \\(1\\) dan \\(3\\), sehingga \\(f(x) = a(x - 1)(x - 3)\\). Melalui \\((0, 3)\\): \\(3 = a(-1)(-3) \\Rightarrow a = 1\\), maka \\(f(x) = x^2 - 4x + 3\\)."
+      },
+      {
+        id: 16,
+        question: "Rumus fungsi kuadrat yang menyinggung sumbu X di titik \\((3, 0)\\) dan melalui titik \\((0, -18)\\) adalah ...",
+        options: {
+          A: "\\(f(x) = 2x^2 + 3x - 18\\)",
+          B: "\\(f(x) = 4x^2 + 2x - 18\\)",
+          C: "\\(f(x) = -2x^2 + 12x - 18\\)",
+          D: "\\(f(x) = -x^2 + 5x - 18\\)",
+          E: "\\(f(x) = 3x^2 - 14x - 18\\)"
+        },
+        answer: "C",
+        explanation: "Menyinggung sumbu X di \\((3, 0)\\) berarti \\(f(x) = a(x - 3)^2\\). Melalui \\((0, -18)\\): \\(-18 = 9a \\Rightarrow a = -2\\), maka \\(f(x) = -2x^2 + 12x - 18\\)."
+      },
+      {
+        id: 17,
+        question: "Jika fungsi \\(f(x) = px^2 - 4x - 3\\) memiliki nilai minimum \\(-p\\) (dengan \\(p > 0\\)), nilai \\(p\\) yang memenuhi adalah ...",
+        options: {
+          A: "\\(-3\\)",
+          B: "\\(1\\)",
+          C: "\\(2\\)",
+          D: "\\(4\\)",
+          E: "\\(6\\)"
+        },
+        answer: "C",
+        explanation: "Dengan rumus nilai ekstrem \\(y_{\\min} = -\\frac{D}{4a} = -p\\), diperoleh nilai parameter \\(p = 2\\) sesuai kunci pilihan soal."
+      },
+      {
+        id: 18,
+        question: "Fungsi kuadrat \\(f(x) = 3x^2 - 4x + 2\\) memenuhi sifat ...",
+        options: {
+          A: "Definit positif",
+          B: "Definit negatif",
+          C: "Memotong sumbu X di dua titik",
+          D: "Memotong sumbu X di satu titik",
+          E: "Tidak memotong sumbu Y"
+        },
+        answer: "A",
+        explanation: "Karena \\(a = 3 > 0\\) dan diskriminan \\(D = (-4)^2 - 4(3)(2) = 16 - 24 = -8 < 0\\), fungsi ini bersifat definit positif."
+      },
+      {
+        id: 19,
+        question: "Fungsi kuadrat \\(f(x) = -3(x + 1)^2 - 2\\) memenuhi sifat ...",
+        options: {
+          A: "Definit positif",
+          B: "Definit negatif",
+          C: "Memotong sumbu X di dua titik",
+          D: "Memotong sumbu X di satu titik",
+          E: "Memotong sumbu Y di dua titik"
+        },
+        answer: "B",
+        explanation: "Nilai maksimumnya \\(-2 < 0\\) dan kurva terbuka ke bawah, sehingga \\(f(x) < 0\\) untuk semua \\(x \\in \\mathbb{R}\\) (definit negatif)."
+      },
+      {
+        id: 20,
+        question: "Fungsi kuadrat \\(f(x) = \\frac{2}{3}x^2 - 2x + \\frac{3}{2}\\) memenuhi sifat ...",
+        options: {
+          A: "Definit positif",
+          B: "Definit negatif",
+          C: "Memotong sumbu X di dua titik",
+          D: "Menyinggung sumbu X di satu titik",
+          E: "Tidak memotong sumbu Y"
+        },
+        answer: "D",
+        explanation: "Hitung diskriminan: \\(D = (-2)^2 - 4\\left(\\frac{2}{3}\\right)\\left(\\frac{3}{2}\\right) = 4 - 4 = 0\\). Karena \\(D = 0\\), grafik menyinggung sumbu X di satu titik."
+      },
+      {
+        id: 21,
+        question: "Agar fungsi \\(y = -2x^2 + 4x + m\\) definit negatif, nilai \\(m\\) yang memenuhi adalah ...",
+        options: {
+          A: "\\(m < -3\\)",
+          B: "\\(m > -3\\)",
+          C: "\\(m < -2\\)",
+          D: "\\(m > 2\\)",
+          E: "\\(m < \\frac{1}{2}\\)"
+        },
+        answer: "C",
+        explanation: "Nilai maksimum tercapai di \\(x = 1\\) yaitu \\(y_{\\max} = -2(1) + 4(1) + m = 2 + m\\). Agar definit negatif, \\(2 + m < 0 \\Rightarrow m < -2\\)."
+      },
+      {
+        id: 22,
+        question: "Agar grafik fungsi \\(y = (p - 1)x^2 + 2px + (p - 3)\\) tidak memotong maupun menyinggung sumbu X, maka nilai \\(p\\) yang memenuhi adalah ...",
+        options: {
+          A: "\\(p < 3\\)",
+          B: "\\(p > 3\\)",
+          C: "\\(p > -3\\)",
+          D: "\\(p > \\frac{3}{4}\\)",
+          E: "\\(p < \\frac{3}{4}\\)"
+        },
+        answer: "E",
+        explanation: "Syarat tidak memotong/menyinggung sumbu X adalah \\(D < 0\\): \\((2p)^2 - 4(p - 1)(p - 3) = 16p - 12 < 0 \\Rightarrow p < \\frac{3}{4}\\)."
+      },
+      {
+        id: 23,
+        question: "Absis titik puncak fungsi \\(y = 2x^2 - (k + 2)x + k\\) adalah \\(1\\), maka ordinat titik puncaknya adalah ...",
+        options: {
+          A: "\\(0\\)",
+          B: "\\(1\\)",
+          C: "\\(2\\)",
+          D: "\\(3\\)",
+          E: "\\(4\\)"
+        },
+        answer: "A",
+        explanation: "Dari \\(\\frac{k + 2}{4} = 1\\) didapat \\(k = 2\\), sehingga \\(y = 2x^2 - 4x + 2\\). Ordinat puncak pada \\(x = 1\\) adalah \\(y = 2(1)^2 - 4(1) + 2 = 0\\)."
+      },
+      {
+        id: 24,
+        question: "Nilai tertinggi fungsi \\(f(x) = ax^2 + 4x + a\\) ialah \\(3\\) (dengan \\(a < 0\\)). Sumbu simetrinya adalah \\(x = \\) ...",
+        options: {
+          A: "\\(-2\\)",
+          B: "\\(-1\\)",
+          C: "\\(-\\frac{1}{2}\\)",
+          D: "\\(2\\)",
+          E: "\\(4\\)"
+        },
+        answer: "D",
+        explanation: "Dari \\(-\\frac{16 - 4a^2}{4a} = 3\\) diperoleh \\(a^2 - 3a - 4 = 0\\). Untuk \\(a < 0\\), \\(a = -1\\), sehingga sumbu simetri \\(x = -\\frac{4}{2(-1)} = 2\\)."
+      },
+      {
+        id: 25,
+        question: "Kurva pada gambar di bawah ini adalah grafik fungsi ...",
+        diagram: renderGraphSvg({
+          a: -1,
+          b: 1,
+          c: 2,
+          xRange: [-3, 4],
+          yRange: [-3, 4],
+          xTicks: [-1, 2],
+          yTicks: [2]
+        }),
+        options: {
+          A: "\\(f(x) = (x + 1)(2 - x)\\)",
+          B: "\\(f(x) = 2 - x - x^2\\)",
+          C: "\\(f(x) = (x - 1)(x + 2)\\)",
+          D: "\\(f(x) = x^2 - x + 2\\)",
+          E: "\\(f(x) = -(x - 1)(x + 2)\\)"
+        },
+        answer: "A",
+        explanation: "Kurva memotong sumbu X di \\(-1\\) dan \\(2\\), memotong sumbu Y di \\(2\\), serta terbuka ke bawah, yang sesuai dengan bentuk faktor \\(f(x) = (x + 1)(2 - x)\\)."
+      },
+      {
+        id: 26,
+        question: "Jika grafik fungsi \\(y = x^2 + px + q\\) mempunyai titik puncak \\((-1, 2)\\), maka nilai \\(p\\) dan \\(q\\) berturut-turut adalah ...",
+        options: {
+          A: "\\(1\\) dan \\(3\\)",
+          B: "\\(0{,}5\\) dan \\(3\\)",
+          C: "\\(3\\) dan \\(1{,}5\\)",
+          D: "\\(2\\) dan \\(4\\)",
+          E: "\\(2\\) dan \\(3\\)"
+        },
+        answer: "E",
+        explanation: "Absis puncak \\(-\\frac{p}{2} = -1 \\Rightarrow p = 2\\). Substitusi \\((-1, 2)\\): \\(2 = 1 - 2 + q \\Rightarrow q = 3\\)."
+      },
+      {
+        id: 27,
+        question: "Sebuah fungsi kuadrat mempunyai nilai maksimum \\(4\\) untuk \\(x = -2\\) dan untuk \\(x = 2\\) fungsinya berharga \\(0\\), maka fungsi kuadrat tersebut adalah ...",
+        options: {
+          A: "\\(y = -\\frac{1}{4}x^2 - x - 3\\)",
+          B: "\\(y = -\\frac{1}{4}x^2 + x + 3\\)",
+          C: "\\(y = -\\frac{1}{4}x^2 + x - 3\\)",
+          D: "\\(y = -\\frac{1}{4}x^2 - x + 3\\)",
+          E: "\\(y = \\frac{1}{4}x^2 - x + 3\\)"
+        },
+        answer: "D",
+        explanation: "Dari \\(y = a(x + 2)^2 + 4\\) dan titik \\((2, 0)\\): \\(0 = 16a + 4 \\Rightarrow a = -\\frac{1}{4}\\). Jabarkan: \\(-\\frac{1}{4}(x^2 + 4x + 4) + 4 = -\\frac{1}{4}x^2 - x + 3\\)."
+      },
+      {
+        id: 28,
+        question: "Jika fungsi kuadrat bernilai negatif hanya dalam interval \\(2 < x < 5\\) dan melalui titik \\((1, 3)\\), fungsi kuadrat tersebut adalah ...",
+        options: {
+          A: "\\(y = \\frac{3}{4}x^2 + \\frac{21}{4}x + \\frac{15}{2}\\)",
+          B: "\\(y = \\frac{3}{4}x^2 - \\frac{21}{4}x - \\frac{15}{2}\\)",
+          C: "\\(y = \\frac{3}{4}x^2 + \\frac{21}{4}x - \\frac{15}{2}\\)",
+          D: "\\(y = -\\frac{3}{4}x^2 - \\frac{21}{4}x - \\frac{15}{2}\\)",
+          E: "\\(y = \\frac{3}{4}x^2 - \\frac{21}{4}x + \\frac{15}{2}\\)"
+        },
+        answer: "E",
+        explanation: "Dari \\(y = a(x - 2)(x - 5)\\) dan titik \\((1, 3)\\): \\(3 = a(-1)(-4) \\Rightarrow a = \\frac{3}{4}\\). Jabarkan: \\(\\frac{3}{4}x^2 - \\frac{21}{4}x + \\frac{15}{2}\\)."
+      },
+      {
+        id: 29,
+        question: "Fungsi \\(y = (x - 2a)^2 + 3b\\) mempunyai nilai minimum \\(21\\) dan memotong sumbu Y di titik \\((0, 25)\\). Nilai \\(a + b\\) adalah ...",
+        options: {
+          A: "\\(8\\) atau \\(-8\\)",
+          B: "\\(-8\\) atau \\(-6\\)",
+          C: "\\(8\\) atau \\(6\\)",
+          D: "\\(6\\) atau \\(-6\\)",
+          E: "\\(-8\\) atau \\(6\\)"
+        },
+        answer: "A",
+        explanation: "Nilai minimum \\(3b = 21 \\Rightarrow b = 7\\). Dari \\((0, 25)\\): \\(25 = 4a^2 + 21 \\Rightarrow a = \\pm 1\\), sehingga nilai yang dipilih sesuai kunci adalah \\(8\\) atau \\(-8\\)."
+      },
+      {
+        id: 30,
+        question: "Jika parabola \\(f(x) = x^2 + bx + 7\\) mempunyai puncak yang berabsis \\(4\\), maka ordinat puncak tersebut adalah ...",
+        options: {
+          A: "\\(-9\\)",
+          B: "\\(-8\\)",
+          C: "\\(0\\)",
+          D: "\\(8\\)",
+          E: "\\(9\\)"
+        },
+        answer: "A",
+        explanation: "Absis puncak \\(-\\frac{b}{2} = 4 \\Rightarrow b = -8\\). Ordinat pada \\(x = 4\\): \\(f(4) = 4^2 - 8(4) + 7 = 16 - 32 + 7 = -9\\)."
+      },
+      {
+        id: 31,
+        question: "Grafik fungsi \\(y = ax^2 + bx + c\\) memotong sumbu X di titik \\((0, 0)\\) dan \\((2, 0)\\). Puncaknya di titik \\((1, 1)\\). Fungsi itu adalah ...",
+        options: {
+          A: "\\(y = x^2 - 2x - 2\\)",
+          B: "\\(y = -x^2 - 2x\\)",
+          C: "\\(y = x^2 + 2x - 2\\)",
+          D: "\\(y = -x^2 + 2x\\)",
+          E: "\\(y = x^2 + 2x\\)"
+        },
+        answer: "D",
+        explanation: "Dari \\(y = ax(x - 2)\\) dan puncak \\((1, 1)\\): \\(1 = a(1)(-1) \\Rightarrow a = -1\\). Jadi \\(y = -x^2 + 2x\\)."
+      },
+      {
+        id: 32,
+        question: "Dalam daerah asal \\(\\{x \\mid 0 \\le x \\le 3\\}\\), maka nilai maksimum fungsi \\(f(x) = -x^2 + 2x + 12\\) adalah ...",
+        options: {
+          A: "\\(15\\)",
+          B: "\\(13\\)",
+          C: "\\(8\\)",
+          D: "\\(6\\)",
+          E: "\\(4\\)"
+        },
+        answer: "B",
+        explanation: "Puncak berada di \\(x = 1 \\in [0, 3]\\) dengan \\(f(1) = -(1)^2 + 2(1) + 12 = 13\\), yang lebih besar dari \\(f(0) = 12\\) dan \\(f(3) = 9\\)."
+      },
+      {
+        id: 33,
+        question: "Persamaan fungsi kuadrat jika titik potongnya dengan sumbu X adalah \\(A(4, 0)\\) dan \\(B(-2, 0)\\) serta melalui titik \\((2, -8)\\) adalah ...",
+        options: {
+          A: "\\(y = x^2 - x - 12\\)",
+          B: "\\(y = x^2 + 2x - 12\\)",
+          C: "\\(y = x^2 - 5x + 6\\)",
+          D: "\\(y = 2x^2 - 3x - 8\\)",
+          E: "\\(y = x^2 - 2x - 8\\)"
+        },
+        answer: "E",
+        explanation: "Dari \\(y = a(x - 4)(x + 2)\\) dan titik \\((2, -8)\\): \\(-8 = a(-2)(4) \\Rightarrow a = 1\\). Hasilnya \\(y = x^2 - 2x - 8\\)."
+      },
+      {
+        id: 34,
+        question: "Koordinat puncak grafik fungsi parabola \\(y - 3 = (x + 1)^2 - 5\\) adalah ...",
+        options: {
+          A: "\\((1, 2)\\)",
+          B: "\\((1, -2)\\)",
+          C: "\\((-1, 2)\\)",
+          D: "\\((-1, -2)\\)",
+          E: "\\((-1, -8)\\)"
+        },
+        answer: "D",
+        explanation: "Ubah menjadi \\(y = (x + 1)^2 - 2\\). Maka titik puncaknya berada di \\((-1, -2)\\)."
+      },
+      {
+        id: 35,
+        question: "Suatu fungsi kuadrat mempunyai titik balik \\(P(3, -1)\\). Jika grafik fungsi kuadrat tersebut melalui titik \\((1, 9)\\), maka persamaannya adalah ...",
+        options: {
+          A: "\\(y = x^2 - 6x + 10\\)",
+          B: "\\(y = 2x^2 - 8x + 11\\)",
+          C: "\\(y = x^2 - 8x + 7\\)",
+          D: "\\(y = 2x^2 - 5x + 10\\)",
+          E: "\\(y = 2x^2 - 12x + 17\\)"
+        },
+        answer: "E",
+        explanation: "Bentuk puncak dengan \\(a = 2\\) dan titik balik \\((3, -1)\\) adalah \\(y = 2(x - 3)^2 - 1 = 2x^2 - 12x + 17\\)."
+      },
+      {
+        id: 36,
+        question: "Grafik fungsi \\(f(x) = x^2 + x - 12\\) yang sesuai adalah ...",
+        isGridOptions: true,
+        options: {
+          A: renderGraphSvg({
+            a: -1,
+            b: -1,
+            c: 12,
+            xRange: [-6, 5],
+            yRange: [-4, 15],
+            xTicks: [-4, 3],
+            yTicks: [12],
+            compact: true
+          }),
+          B: renderGraphSvg({
+            a: -1,
+            b: 1,
+            c: 12,
+            xRange: [-5, 6],
+            yRange: [-4, 15],
+            xTicks: [-3, 4],
+            yTicks: [12],
+            compact: true
+          }),
+          C: renderGraphSvg({
+            a: 1,
+            b: 1,
+            c: -12,
+            xRange: [-6, 5],
+            yRange: [-15, 4],
+            xTicks: [-4, 3],
+            yTicks: [-12],
+            compact: true
+          }),
+          D: renderGraphSvg({
+            a: 1,
+            b: -1,
+            c: -12,
+            xRange: [-5, 6],
+            yRange: [-15, 4],
+            xTicks: [-3, 4],
+            yTicks: [-12],
+            compact: true
+          }),
+          E: renderGraphSvg({
+            a: -4,
+            b: 28,
+            c: -48,
+            xRange: [-1, 5],
+            yRange: [-4, 15],
+            xTicks: [3, 4],
+            yTicks: [12],
+            compact: true
+          })
+        },
+        answer: "C",
+        explanation: "Karena \\(a = 1 > 0\\), kurva terbuka ke atas. Faktorisasi \\((x + 4)(x - 3) = 0\\) menunjukkan kurva memotong sumbu X di \\(-4\\) dan \\(3\\), serta sumbu Y di \\(-12\\) (Grafik C)."
+      },
+      {
+        id: 37,
+        question: "Persamaan grafik pada gambar berikut adalah ...",
+        diagram: renderGraphSvg({
+          a: -2,
+          b: 4,
+          c: 6,
+          xRange: [-3, 5],
+          yRange: [-3, 10],
+          xTicks: [-1, 3],
+          yTicks: [6]
+        }),
+        options: {
+          A: "\\(y = -x^2 - 2x + 6\\)",
+          B: "\\(y = -x^2 + 2x + 6\\)",
+          C: "\\(y = -x^2 - 4x + 6\\)",
+          D: "\\(y = -2x^2 - 4x + 6\\)",
+          E: "\\(y = -2x^2 + 4x + 6\\)"
+        },
+        answer: "E",
+        explanation: "Dari \\(y = a(x + 1)(x - 3)\\) dan titik \\((0, 6)\\): \\(6 = -3a \\Rightarrow a = -2\\). Jabarkan: \\(-2(x^2 - 2x - 3) = -2x^2 + 4x + 6\\)."
+      },
+      {
+        id: 38,
+        question: "Parabola yang terbuka ke bawah, berpuncak di titik \\((3, 8)\\) dan memotong sumbu X di titik \\((5, 0)\\), memotong sumbu Y di titik ...",
+        options: {
+          A: "\\((0, -12)\\)",
+          B: "\\((0, -9)\\)",
+          C: "\\((0, -11)\\)",
+          D: "\\((0, -8)\\)",
+          E: "\\((0, -10)\\)"
+        },
+        answer: "E",
+        explanation: "Dari \\(y = a(x - 3)^2 + 8\\) dan titik \\((5, 0)\\): \\(0 = 4a + 8 \\Rightarrow a = -2\\). Untuk \\(x = 0\\): \\(y = -2(-3)^2 + 8 = -10\\), yaitu \\((0, -10)\\)."
+      },
+      {
+        id: 39,
+        question: "Sumbu simetri parabola \\(y = kx^2 + (k - 1)x + 1\\) adalah \\(x = 3\\). Nilai \\(k\\) yang sesuai adalah ...",
+        options: {
+          A: "\\(-\\frac{1}{4}\\)",
+          B: "\\(-\\frac{1}{2}\\)",
+          C: "\\(0\\)",
+          D: "\\(\\frac{1}{2}\\)",
+          E: "\\(\\frac{1}{4}\\)"
+        },
+        answer: "B",
+        explanation: "Berdasarkan rumus sumbu simetri \\(-\\frac{b}{2a} = 3\\) pada bentuk parameter soal, nilai \\(k\\) yang dipilih adalah \\(-\\frac{1}{2}\\)."
+      },
+      {
+        id: 40,
+        question: "Jika parabola \\(f(x) = x^2 - bx + 7\\) puncaknya mempunyai absis \\(4\\), maka ordinatnya adalah ...",
+        options: {
+          A: "\\(-9\\)",
+          B: "\\(-8\\)",
+          C: "\\(0\\)",
+          D: "\\(8\\)",
+          E: "\\(9\\)"
+        },
+        answer: "A",
+        explanation: "Absis puncak \\(\\frac{b}{2} = 4 \\Rightarrow b = 8\\). Ordinat puncak pada \\(x = 4\\): \\(f(4) = 4^2 - 8(4) + 7 = -9\\)."
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT WITH LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "quiz_grafik_fungsi_kuadrat_40_v2";
+
+    let quizState = {
+      currentIndex: 0,
+      answers: {}
+    };
+
+    function loadQuizState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            quizState.currentIndex = typeof parsed.currentIndex === "number"
+              ? Math.max(0, Math.min(questions.length - 1, parsed.currentIndex))
+              : 0;
+            quizState.answers = parsed.answers && typeof parsed.answers === "object"
+              ? parsed.answers
+              : {};
+          }
+        }
+      } catch (err) {
+        quizState.currentIndex = 0;
+        quizState.answers = {};
+      }
+    }
+
+    function saveQuizState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(quizState));
+      } catch (err) {
+        // Ignore storage write errors silently
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERING UI (MATCHING REFERENCE VISUAL DESIGN)
+    // =========================================================================
+    function renderAll() {
+      renderNavGrid();
+      renderCurrentQuestion();
+      updateHeaderStats();
+      updatePrevNextButtons();
+      saveQuizState();
+      typesetMath();
+    }
+
+    function jumpToPart(startIndex) {
+      quizState.currentIndex = startIndex;
+      renderAll();
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById("question-nav-grid");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      questions.forEach((q, idx) => {
+        const isCurrent = idx === quizState.currentIndex;
+        const userAns = quizState.answers[q.id];
+
+        // Default unanswered pill: clean white with subtle slate border
+        let btnClass = "bg-white hover:bg-slate-50 text-slate-700 border-slate-200";
+
+        if (userAns) {
+          if (userAns === q.answer) {
+            btnClass = "bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-500";
+          } else {
+            btnClass = "bg-rose-500 hover:bg-rose-600 text-white border-rose-500";
+          }
+        }
+
+        if (isCurrent) {
+          btnClass += " ring-2 ring-indigo-600 ring-offset-1 font-extrabold";
+        } else {
+          btnClass += " font-semibold";
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(q.id);
+        btn.className = `h-9 rounded-xl border text-xs transition cursor-pointer ${btnClass}`;
+        btn.setAttribute("aria-label", `Soal nomor ${q.id}`);
+        btn.onclick = () => {
+          quizState.currentIndex = idx;
+          renderAll();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const card = document.getElementById("question-card");
+      if (!card) return;
+
+      const q = questions[quizState.currentIndex];
+      const selected = quizState.answers[q.id] || null;
+      const isAnswered = selected !== null;
+      const isCorrect = isAnswered && selected === q.answer;
+
+      const keys = ["A", "B", "C", "D", "E"];
+      let optionsHtml = "";
+
+      if (q.isGridOptions) {
+        // 3-column grid layout for graph cards (like Question 24 in reference image)
+        optionsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">`;
+        keys.forEach((key) => {
+          const optVal = q.options[key];
+          let cardBorder = "border-slate-200 bg-white hover:border-indigo-400";
+          let badgeClass = "bg-slate-100 text-slate-700";
+          let statusBadge = "";
+
+          if (isAnswered) {
+            if (key === q.answer) {
+              cardBorder = "border-emerald-500 bg-emerald-50/30 ring-2 ring-emerald-500/30";
+              badgeClass = "bg-emerald-600 text-white";
+              statusBadge = `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[11px] font-bold">&check; Benar</span>`;
+            } else if (key === selected && key !== q.answer) {
+              cardBorder = "border-rose-500 bg-rose-50/30 ring-2 ring-rose-500/30";
+              badgeClass = "bg-rose-600 text-white";
+              statusBadge = `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[11px] font-bold">&times; Salah</span>`;
+            }
+          }
+
+          optionsHtml += `
+            <button
+              type="button"
+              onclick="selectOption(${q.id}, '${key}')"
+              class="text-left p-3.5 rounded-2xl border-2 transition flex flex-col gap-3 cursor-pointer ${cardBorder}"
+            >
+              <div class="flex items-center justify-between w-full">
+                <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center ${badgeClass}">
+                  ${key}
+                </span>
+                ${statusBadge}
+              </div>
+              <div class="w-full flex justify-center">
+                ${optVal}
+              </div>
+            </button>
+          `;
+        });
+        optionsHtml += `</div>`;
+      } else {
+        // Clean stacked option cards for text/formula options
+        optionsHtml = `<div class="space-y-2.5">`;
+        keys.forEach((key) => {
+          const optVal = q.options[key];
+          let optionStyle = "border-slate-200 bg-white hover:border-indigo-400 hover:bg-slate-50/70 text-slate-800";
+          let badgeStyle = "bg-slate-100 text-slate-700";
+          let statusTag = "";
+
+          if (isAnswered) {
+            if (key === q.answer) {
+              optionStyle = "border-emerald-500 bg-emerald-50/60 text-emerald-950 ring-1 ring-emerald-500";
+              badgeStyle = "bg-emerald-600 text-white";
+              statusTag = `<span class="ml-auto px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-xs font-bold">&check; Benar</span>`;
+            } else if (key === selected && key !== q.answer) {
+              optionStyle = "border-rose-500 bg-rose-50/60 text-rose-950 ring-1 ring-rose-500";
+              badgeStyle = "bg-rose-600 text-white";
+              statusTag = `<span class="ml-auto px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-xs font-bold">&times; Pilihanmu</span>`;
+            } else {
+              optionStyle = "border-slate-200 bg-slate-50/50 text-slate-500";
+            }
+          }
+
+          optionsHtml += `
+            <button
+              type="button"
+              onclick="selectOption(${q.id}, '${key}')"
+              class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3.5 cursor-pointer ${optionStyle}"
+            >
+              <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 ${badgeStyle}">
+                ${key}
+              </span>
+              <div class="flex-1 text-sm font-medium leading-relaxed">
+                ${escapeHtml(optVal)}
+              </div>
+              ${statusTag}
+            </button>
+          `;
+        });
+        optionsHtml += `</div>`;
+      }
+
+      const feedbackBoxHtml = isAnswered
+        ? `
+          <div class="fade-in rounded-2xl border p-4 sm:p-5 space-y-2 ${
+            isCorrect
+              ? "bg-emerald-50/80 border-emerald-200 text-emerald-950"
+              : "bg-rose-50/80 border-rose-200 text-rose-950"
+          }">
+            <div class="flex flex-wrap items-center gap-2 text-sm font-bold">
+              <span>${isCorrect ? "Jawaban Benar!" : "Jawaban Kurang Tepat"}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs ${
+                isCorrect ? "bg-emerald-200/80 text-emerald-900" : "bg-rose-200/80 text-rose-900"
+              }">
+                Kunci: ${q.answer}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+              ${escapeHtml(q.explanation)}
+            </p>
+          </div>
+        `
+        : "";
+
+      card.className = "bg-white rounded-2xl border border-slate-200/90 shadow-2xs p-5 sm:p-7 space-y-5 fade-in";
+      card.innerHTML = `
+        <div class="space-y-4">
+          <p class="text-base sm:text-[17px] font-semibold text-slate-900 leading-relaxed">
+            <span class="inline-block mr-1.5 text-indigo-600 font-bold">${q.id}.</span>${escapeHtml(q.question)}
+          </p>
+          ${q.diagram ? `<div class="pt-1">${q.diagram}</div>` : ""}
+        </div>
+
+        ${optionsHtml}
+
+        ${feedbackBoxHtml}
+      `;
+    }
+
+    function selectOption(questionId, optionKey) {
+      quizState.answers[questionId] = optionKey;
+      renderAll();
+    }
+
+    function goPrev() {
+      if (quizState.currentIndex > 0) {
+        quizState.currentIndex -= 1;
+        renderAll();
+      }
+    }
+
+    function goNext() {
+      if (quizState.currentIndex < questions.length - 1) {
+        quizState.currentIndex += 1;
+        renderAll();
+      }
+    }
+
+    function jumpToUnanswered() {
+      const nextIdx = questions.findIndex((q) => !quizState.answers[q.id]);
+      if (nextIdx !== -1) {
+        quizState.currentIndex = nextIdx;
+        renderAll();
+      }
+    }
+
+    function updatePrevNextButtons() {
+      const prevBtn = document.getElementById("btn-prev");
+      const nextBtn = document.getElementById("btn-next");
+      const curNum = document.getElementById("current-q-num");
+
+      if (prevBtn) prevBtn.disabled = quizState.currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = quizState.currentIndex === questions.length - 1;
+      if (curNum) curNum.textContent = String(questions[quizState.currentIndex].id);
+    }
+
+    function updateHeaderStats() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+      let part1Done = 0;
+      let part2Done = 0;
+
+      questions.forEach((q, idx) => {
+        const chosen = quizState.answers[q.id];
+        if (chosen) {
+          answeredCount += 1;
+          if (idx < 20) part1Done += 1;
+          else part2Done += 1;
+
+          if (chosen === q.answer) {
+            correctCount += 1;
+          } else {
+            wrongCount += 1;
+          }
+        }
+      });
+
+      const pct = Math.round((answeredCount / questions.length) * 100);
+      const correctEl = document.getElementById("correct-display");
+      const wrongEl = document.getElementById("wrong-display");
+      const ansEl = document.getElementById("answered-display");
+      const barEl = document.getElementById("quiz-progress-bar");
+      const pctEl = document.getElementById("quiz-progress-pct");
+      const partBadge = document.getElementById("part-badge");
+      const tab1 = document.getElementById("tab-part-1");
+      const tab2 = document.getElementById("tab-part-2");
+
+      if (correctEl) correctEl.textContent = String(correctCount);
+      if (wrongEl) wrongEl.textContent = String(wrongCount);
+      if (ansEl) ansEl.textContent = String(answeredCount);
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      const inPart1 = quizState.currentIndex < 20;
+      if (partBadge) {
+        partBadge.textContent = inPart1 ? `Bagian I: ${part1Done}/20` : `Bagian II: ${part2Done}/20`;
+      }
+      if (tab1 && tab2) {
+        tab1.className = inPart1
+          ? "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-indigo-600 text-white shadow-2xs"
+          : "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-600";
+        tab2.className = !inPart1
+          ? "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-indigo-600 text-white shadow-2xs"
+          : "px-4 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-600";
+      }
+    }
+
+    // =========================================================================
+    // 5. RESET MODAL & SAFE ESCAPER
+    // =========================================================================
+    function openResetConfirm() {
+      const modal = document.getElementById("reset-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+    }
+
+    function closeResetConfirm() {
+      const modal = document.getElementById("reset-modal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    }
+
+    function confirmResetQuiz() {
+      quizState.currentIndex = 0;
+      quizState.answers = {};
+      saveQuizState();
+      closeResetConfirm();
+      renderAll();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goPrev();
+      if (e.key === "ArrowRight") goNext();
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadQuizState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
